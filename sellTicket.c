@@ -79,11 +79,10 @@ void sellTicket(void)
 
        
        if (!readInteger("Enter choice: ", &confirm))
-{
+   {
     printf("Unable to read confirmation choice.\n");
-    
     return;
-}
+   }
 
         switch (confirm)
         {
@@ -146,7 +145,7 @@ void sellTicket(void)
                  printf("Ticket Quantity: %d\n", sale.quantity);
                  printf("Price          : %.2f\n", sale.price);
                  printf("Total Amount   : %.2f\n", sale.total);
-                 printf("Status         : %s\n",sale.status);
+                 printf("Status         : %s\n", sale.status == STATUS_SUCCESS ? "SUCCESS" : "CANCELLED");
                  printf("Date & Time    : %s\n", sale.timestamp);
                  printf("---------------\n");
                 break;

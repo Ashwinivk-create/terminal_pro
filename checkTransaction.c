@@ -47,6 +47,8 @@ while(1)
             printf("Total Amount : %.2f\n", transactions[index].total);
 
              printf("Status  : %s\n", transactions[index].status == STATUS_SUCCESS ? "SUCCESS" : "CANCELLED");
+              
+             printf("Date & Time : %s\n", transactions[index].timestamp);
 
             printf("-------------------------------\n");
             

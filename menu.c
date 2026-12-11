@@ -30,7 +30,7 @@ void menu(void)
                 break;
 
             case 2:
-                printf("Cancellation not implemented yet.\n");
+               cancelTransaction();
                 break;
 
             case 3:

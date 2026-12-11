@@ -25,6 +25,7 @@ extern int nextTransactionId;
 void menu(void);
 void sellTicket(void);
 void checkTransaction(void);
+void cancelTransaction(void);
 
 
 int findTransactionById(int transactionId);
