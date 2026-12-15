@@ -1,22 +1,24 @@
 CC = gcc
 
-CFLAGS = -Wall -Wextra -std=c11
+CFLAGS = -Wall -Wextra -Iinclude
 
-TARGET = main.exe
+SRC = $(wildcard src/*.c)
+OBJ = $(patsubst src/%.c,build/%.o,$(SRC))
 
-SRC = $(wildcard *.c)
-
-OBJ = $(SRC:.c=.o)
+TARGET = build/main.exe
 
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
 	$(CC) $(OBJ) -o $(TARGET)
 
-%.o: %.c
+build/%.o: src/%.c | build
 	$(CC) $(CFLAGS) -c $< -o $@
 
+build:
+	mkdir build
+
 clean:
-	del /Q *.o $(TARGET)
+	$(RM) $(OBJ) $(TARGET)
 
 .PHONY: all clean

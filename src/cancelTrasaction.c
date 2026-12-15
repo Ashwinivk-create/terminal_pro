@@ -48,7 +48,7 @@ void cancelTransaction(void)
     printf("Date & Time    : %s\n", transactions[index].timestamp);
     printf("-------------------------------\n");
 
-    return;
+    break;
 }
 
     do
@@ -82,4 +82,5 @@ void cancelTransaction(void)
         }
 
     } while (confirm != 1 && confirm != 2);
+    
 }
