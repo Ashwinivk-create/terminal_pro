@@ -26,6 +26,7 @@ void menu(void);
 void sellTicket(void);
 void checkTransaction(void);
 void cancelTransaction(void);
+void transactionHistory(void);
 
 
 int findTransactionById(int transactionId);
