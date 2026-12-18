@@ -3,8 +3,9 @@
 #include <time.h>
 #include "transaction.h"
 #include "input.h"
+#include "transaction_repository.h"
 
-void sellTicket(void)
+void sellTicket(PGconn *conn)
 {
     struct Transaction sale;
     int gameChoice;
@@ -122,12 +123,19 @@ void sellTicket(void)
         printf("Unable to format timestamp.\n");
         return;
     }
+    
 
-    transactions[transactionCount] = sale;
+    if (!save_transaction(conn, &sale))
+{
+    printf("Ticket sale could not be saved. Please try again.\n");
+    return;
+}
 
-    transactionCount++;
+transactions[transactionCount] = sale;
 
-    nextTransactionId++;
+transactionCount++;
+
+nextTransactionId++;
 
 
 //     printf("\n--- Storage Verification ---\n");

@@ -13,7 +13,7 @@ int run_migrations(PGconn *conn)
 
     // Step 1: Create migration tracking table
     PGresult *res = PQexec(conn,
-        "CREATE TABLE IF NOT EXISTS schema_migrations ("
+        "CREATE TABLE IF NOT EXISTS terminal_db1 ("
         "version INTEGER PRIMARY KEY,"
         "applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
         ");");
@@ -30,7 +30,7 @@ int run_migrations(PGconn *conn)
 
     // Step 2: Check whether migration V1 has already run
     res = PQexec(conn,
-        "SELECT version FROM schema_migrations WHERE version = 1;");
+        "SELECT version FROM terminal_db1 WHERE version = 1;");
 
     if (res == NULL || PQresultStatus(res) != PGRES_TUPLES_OK)
     {
@@ -50,7 +50,7 @@ int run_migrations(PGconn *conn)
 
     // Step 3: Read the SQL migration file
     FILE *file = fopen(
-        "database/migrations/V1__create_transactions.sql", "rb");
+        "database/migrations/create_transactions1.sql", "rb");
 
     if (file == NULL)
     {
@@ -123,7 +123,7 @@ int run_migrations(PGconn *conn)
 
     // Step 6: Record successful migration
     res = PQexec(conn,
-        "INSERT INTO schema_migrations(version) VALUES (1);");
+        "INSERT INTO terminal_db1(version) VALUES (1);");
 
     if (res == NULL || PQresultStatus(res) != PGRES_COMMAND_OK)
     {

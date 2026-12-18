@@ -6,6 +6,9 @@
 #define STATUS_CANCELLED 0
 #define STATUS_SUCCESS 1
 
+#include <libpq-fe.h>
+
+
 struct Transaction
 {
     int transactionId;
@@ -22,8 +25,8 @@ extern struct Transaction transactions[MAX_TRANSACTIONS];
 extern int transactionCount;
 extern int nextTransactionId;
 
-void menu(void);
-void sellTicket(void);
+void menu(PGconn *conn);
+void sellTicket(PGconn *Conn);
 void checkTransaction(void);
 void cancelTransaction(void);
 void transactionHistory(void);

@@ -9,11 +9,16 @@ CFLAGS = -Wall -Wextra -Iinclude -I"$(PG_INCLUDE)"
 
 # Source files
 SRC = $(wildcard src/*.c)
-DB_SOURCE = database/db_connection.c database/migration.c
+# DB_SOURCE = database/db_connection.c database/migration.c
+DB_SOURCE = database/db_connection.c database/migration.c database/transaction_repository.c
+
 
 # Object files
 OBJ = $(patsubst src/%.c,build/%.o,$(SRC))
-DB_OBJ = build/db_connection.o build/migration.o
+# DB_OBJ = build/db_connection.o build/migration.o
+DB_OBJ = build/db_connection.o build/migration.o build/transaction_repository.o
+
+
 
 # Executable
 TARGET = build/main.exe

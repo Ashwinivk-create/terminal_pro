@@ -3,7 +3,7 @@
 #include "input.h"
 
 
-void menu(void)
+void menu(PGconn *conn)
 {
     int choice;
 
@@ -26,7 +26,7 @@ void menu(void)
         switch (choice)
         {
             case 1:
-                sellTicket();
+                sellTicket(conn);
                 break;
 
             case 2:

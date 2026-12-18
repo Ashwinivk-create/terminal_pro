@@ -10,3 +10,12 @@ build/
 # Ignore temporary files
 *.tmp
 *.log
+
+
+# Local database configuration
+/run.ps1
+
+# Generated files
+build/
+*.exe
+*.*

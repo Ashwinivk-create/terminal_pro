@@ -23,7 +23,7 @@ if (conn == NULL)
      return 1;
 }
 
-   menu();
+   menu(conn);
    db_disconnect(conn);
 
     return 0;
