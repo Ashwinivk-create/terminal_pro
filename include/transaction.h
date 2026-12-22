@@ -28,7 +28,7 @@ extern int nextTransactionId;
 void menu(PGconn *conn);
 void sellTicket(PGconn *Conn);
 void checkTransaction(void);
-void cancelTransaction(void);
+void cancelTransaction(PGconn *conn);
 void transactionHistory(void);
 
 

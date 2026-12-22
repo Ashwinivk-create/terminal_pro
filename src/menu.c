@@ -30,7 +30,7 @@ void menu(PGconn *conn)
                 break;
 
             case 2:
-               cancelTransaction();
+               cancelTransaction(conn);
                 break;
 
             case 3:

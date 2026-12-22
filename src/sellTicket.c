@@ -97,7 +97,6 @@ void sellTicket(PGconn *conn)
               return;
            }
 
-    sale.transactionId = nextTransactionId;
 
     sale.status = STATUS_SUCCESS;
 
@@ -134,8 +133,6 @@ void sellTicket(PGconn *conn)
 transactions[transactionCount] = sale;
 
 transactionCount++;
-
-nextTransactionId++;
 
 
 //     printf("\n--- Storage Verification ---\n");
