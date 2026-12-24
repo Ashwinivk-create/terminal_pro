@@ -182,5 +182,14 @@ int run_migrations(PGconn *conn)
         return 0;
     }
 
+    
+    if (!apply_migration(
+            conn,
+            3,
+            "database/migrations/addingCol.sql"))
+    {
+        return 0;
+    }
+
     return 1;
 }
